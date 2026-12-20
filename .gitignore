@@ -1,0 +1,10 @@
+.env
+*.env
+!.env.exemple
+__pycache__/
+.pytest_cache/
+# Données réelles : jamais versionnées (fils lus par le pont local, exports, journaux)
+reel/
+*.eml
+*.mbox
+journal-local/

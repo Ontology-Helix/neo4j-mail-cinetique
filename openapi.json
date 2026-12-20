@@ -1,0 +1,236 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "neo4j-mail-cinetique",
+    "description": "Gouvernance ontologique de messagerie et d'agenda : brouillons générés, envoi validé par un humain.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/messagerie/actions-requises": {
+      "get": {
+        "summary": "Actions Requises",
+        "operationId": "actions_requises_messagerie_actions_requises_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FilAction"
+                  },
+                  "type": "array",
+                  "title": "Response Actions Requises Messagerie Actions Requises Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/messagerie/valider-envoi/{brouillon_id}": {
+      "post": {
+        "summary": "Valider Envoi",
+        "operationId": "valider_envoi_messagerie_valider_envoi__brouillon_id__post",
+        "parameters": [
+          {
+            "name": "brouillon_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Brouillon Id"
+            }
+          },
+          {
+            "name": "x-operateur-jeton",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Operateur-Jeton"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Validation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReponseEnvoi"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FilAction": {
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "title": "Thread Id"
+          },
+          "sujet": {
+            "type": "string",
+            "title": "Sujet"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "brouillons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Brouillons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "thread_id",
+          "sujet",
+          "statut",
+          "brouillons"
+        ],
+        "title": "FilAction"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ReponseEnvoi": {
+        "properties": {
+          "brouillon_id": {
+            "type": "string",
+            "title": "Brouillon Id"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "preuve_id": {
+            "type": "string",
+            "title": "Preuve Id"
+          },
+          "message_id_smtp": {
+            "type": "string",
+            "title": "Message Id Smtp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "brouillon_id",
+          "statut",
+          "preuve_id",
+          "message_id_smtp"
+        ],
+        "title": "ReponseEnvoi"
+      },
+      "Validation": {
+        "properties": {
+          "sha256_texte": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Sha256 Texte",
+            "description": "Empreinte du texte relu par l'humain"
+          },
+          "valide_par": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Valide Par"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sha256_texte",
+          "valide_par"
+        ],
+        "title": "Validation"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

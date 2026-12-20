@@ -1,0 +1,8 @@
+# Rôle : Développeur Python. Versions alignées sur env_ontologie (Neontology exige un pilote neo4j < 6).
+neontology==2.2.2
+neo4j==5.28.8
+pydantic==2.14.4
+fastapi==0.165.2
+uvicorn
+httpx
+pytest
