@@ -13,5 +13,6 @@ RETURN f.thread_id AS thread_id;
 // Règle R2 — fils à traiter, pour GET /messagerie/actions-requises (index fil_statut).
 MATCH (f:FilDiscussion) WHERE f.statut_suivi IN ['Action_Requise', 'Reunion_A_Planifier']
 OPTIONAL MATCH (f)-[:A_BROUILLON_PROPOSE]->(b:BrouillonGenere {statut_validation: 'A_VALIDER'})
-RETURN f.thread_id AS thread_id, f.sujet AS sujet, f.statut_suivi AS statut, collect(b.id) AS brouillons
+WITH f, collect(b.id) AS brouillons
+RETURN f.thread_id AS thread_id, f.sujet AS sujet, f.statut_suivi AS statut, brouillons
 ORDER BY f.derniere_activite DESC;
